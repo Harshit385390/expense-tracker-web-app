@@ -15,11 +15,16 @@ if (process.env.NODE_ENV !== 'production') {
 require('./Models/db');
 const PORT = process.env.PORT || 8080;
 
-// CORS configuration for production
+// CORS configuration for production - UPDATED
 app.use(cors({
   origin: process.env.FRONTEND_URL || "http://localhost:3000",
-  credentials: true
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+// Handle CORS preflight requests - ADD THIS LINE
+app.options('*', cors());
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
