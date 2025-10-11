@@ -7,7 +7,11 @@ const ProductRouter = require('./Routes/ProductRouter');
 const ExpenseRouter = require('./Routes/ExpenseRouter');
 const ensureAuthenticated = require('./Middlewares/Auth');
 
-require('dotenv').config();
+// Load .env only in development, not in production
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+}
+
 require('./Models/db');
 const PORT = process.env.PORT || 8080;
 
@@ -38,7 +42,7 @@ app.use('/auth', AuthRouter);
 app.use('/products', ProductRouter);
 app.use('/expenses', ensureAuthenticated, ExpenseRouter);
 
-// Handle 404 routes - FIXED VERSION
+// Handle 404 routes
 app.use((req, res) => {
   res.status(404).json({
     message: 'Route not found',
